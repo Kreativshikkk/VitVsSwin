@@ -2,19 +2,19 @@ import torch
 import torch.nn as nn
 
 from dataset_preparation import build_splits, make_loaders
-from models import make_resnet, make_vit, make_swin
+from models import make_resnet, make_vit, make_swin, make_dino
 from train_and_eval import train_one_epoch, evaluate
 
 # ----------------------------------------------
 # This is the main file with model training
 # ----------------------------------------------
 
-EPOCHS = 25
-LR = 3e-4
+EPOCHS = 40
+LR = 1e-4
 WEIGHT_DECAY = 0.05
 SEED = 42
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-PATIENCE = 25
+PATIENCE = 5
 MIN_DELTA = 1e-3
 
 
@@ -63,6 +63,7 @@ if __name__ == "__main__":
         ("ResNet18", make_resnet()),
         ("ViT_B_16", make_vit()),
         ("Swin_T", make_swin()),
+        ("Vit_Dino", make_dino())
     ]
 
     results = {}

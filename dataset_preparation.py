@@ -43,7 +43,7 @@ def build_splits():
 # Make loaders for train, val and test datasets
 def make_loaders(train_set, val_set, test_set):
     pin = (DEVICE == "cuda")
-    num_workers = 0 if DEVICE != "cuda" else 4
+    num_workers = 0
     train_loader = DataLoader(train_set, batch_size=64, shuffle=True,
                               num_workers=num_workers, pin_memory=pin)
     val_loader = DataLoader(val_set, batch_size=64, shuffle=False,

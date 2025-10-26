@@ -7,6 +7,7 @@ from torchvision.models import (
     ViT_B_16_Weights,
     Swin_T_Weights,
 )
+import torch
 
 
 # -----------------------------------------------------------------------------
@@ -32,4 +33,14 @@ def make_swin():
     model = swin_t(weights=Swin_T_Weights.IMAGENET1K_V1)
     in_f = model.head.in_features
     model.head = nn.Linear(in_f, 2)
+    return model
+
+
+def make_dino():
+    model = torch.hub.load("./dinov3", 'dinov3_vitb16', source='local', weights="ckpt/dinov3.pth")
+    in_f = model.norm.normalized_shape[0]
+    model.head = nn.Linear(in_f, 2)
+    for name, param in model.named_parameters():
+        if "head" not in name:
+            param.requires_grad = False
     return model
