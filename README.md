@@ -91,3 +91,20 @@ Transform settings (edit `transforms.py` if needed):
 - Normalization mean/std = ImageNet statistics.
 
 Model heads are already configured for binary classification.
+
+
+## DINOv3 pretrained weights
+Download pretrained ViT_DINO_v3 weights with the helper script:
+
+```
+bash download_dino.sh
+```
+
+You should also clone repo:
+```
+git clone https://github.com/facebookresearch/dinov3.git
+```
+
+The script will create the `./ckpt` folder (if it doesn’t exist) and save the weights to `./ckpt/dino_v3.pth`.
+
+Note for Windows users: run the command in Git Bash or WSL so that `bash` and `wget` are available. 
